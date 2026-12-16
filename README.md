@@ -1,4 +1,4 @@
-  # Veio — Homepage do ateliê de mesas
+  # Rivora — Homepage do ateliê de mesas
 
 Next.js 15 (App Router) · TypeScript · Tailwind 3 · GSAP + ScrollTrigger · Lenis · Zustand.
 
@@ -8,48 +8,46 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
+Landing page de uma só página. A única ação do visitante é falar no WhatsApp (comprar uma mesa pronta
+ou encomendar uma por medida). Não há carrinho, checkout, conta, pesquisa nem newsletter.
+
+Ordem: Hero · 01 Prontas a entregar · 02 Sob medida · 03 Materiais · 04 Processo · 05 O Ateliê ·
+06 FAQ · 07 Contacto · Rodapé. Única página extra: `/privacidade` (e `/en/privacidade`).
+
 ## Onde mexer
 
 | O quê | Ficheiro |
 |---|---|
+| **Número de WhatsApp** e função que gera os links `wa.me` | `lib/whatsapp.ts` |
+| Mensagens pré-preenchidas do WhatsApp (PT/EN) | `lib/i18n/dictionaries/{pt,en}.ts` → `whatsapp` |
 | Tokens (cores, tipografia, espaçamento) | `tailwind.config.ts`, `app/globals.css` |
-| Nome, contactos, WhatsApp, imagem do hero | `lib/site.ts` |
-| Textos do site em português | `lib/i18n/dictionaries/pt.ts` |
-| Textos do site em inglês | `lib/i18n/dictionaries/en.ts` |
-| Títulos/fotos dos produtos em inglês | `data/products.en.json` |
-| Produtos (mock com a forma da Storefront API) | `data/products.json` |
-| Fonte de produtos (trocar por Shopify) | `lib/shopify/products.ts` → `getProducts()` |
-| Carrinho | `lib/cart-store.ts` (Zustand + localStorage) |
+| Nome do ateliê, imagem do hero | `lib/site.ts` |
+| Textos do site em português / inglês | `lib/i18n/dictionaries/pt.ts` / `en.ts` |
+| Política de privacidade | `lib/i18n/dictionaries/{pt,en}.ts` → `privacy` |
+| Produtos (mock com a forma da Storefront API) | `data/products.json`, traduções em `data/products.en.json` |
 
-## Placeholders
+## Dados por preencher
 
-- **Imagens de produto (finais):** `public/images/mesa-resina-{branca,azul,magenta}.webp`, usadas tal como
-  estão via `next/image` (a branca também no hero, com `priority`; as restantes com lazy-load).
-- **Restantes imagens:** o componente `<Media>` sem `src` mostra um bloco areia marcado “FOTO: …”.
-  Basta passar `src` para passar a usar `next/image`.
-- **Dados dos produtos:** medidas `[C×L×A cm]`, madeira `[espécie]` e preço (`amount: null` → “[€]”) são
-  placeholders. Para marcar uma peça como vendida: `availableForSale: false` no produto e na variante.
-- Tudo entre `[ ]` (morada, telefone, email, ano, garantia, prazos, depoimentos) e o número de
-  WhatsApp `351000000000` são placeholders. O nome “Veio” também é provisório.
+- Tudo o que no código está marcado `REVER (dono)` precisa de confirmação: número de WhatsApp,
+  ano e localidade do ateliê, e a política de privacidade (responsável, prazos de conservação, alojamento).
+- **Valores entre `[ ]` não aparecem no site** (`isPlaceholder()` em `lib/site.ts`): medidas `[C×L×A cm]` e
+  madeira `[espécie]` dos produtos, preço `amount: null`, ano `[Ano]` e localidade `[Localidade]`.
+  Basta preencher o valor para a linha passar a aparecer.
+- Para marcar uma peça como vendida: `availableForSale: false` no produto e na variante (o botão passa a "Vendida").
+- **Imagens em falta:** o componente `<Media>` sem `src` mostra um bloco areia marcado "FOTO: …"
+  (Sob medida e etapas 01–03 do Processo). Basta passar `src`.
 
 ## Idiomas (PT / EN)
 
 - Português na raiz (`/`), inglês em `/en`. O `middleware.ts` reescreve `/…` para a rota interna `app/[lang]/`; `/pt/…` redireciona para `/…`.
-- Seletor PT / EN no cabeçalho (desktop) e no menu mobile; mantém a página atual.
+- Seletor PT / EN no cabeçalho e no menu; mantém a página atual.
 - `en.ts` tem de ter exatamente a mesma forma que `pt.ts` (o TypeScript avisa se faltar algum texto).
-- Links internos: `localePath(lang, "/orcamento")` (servidor) ou `href("/orcamento")` de `useI18n()` (cliente).
 - Na Shopify, os produtos traduzidos vêm de `@inContext(language: EN)`; aqui são simulados com `data/products.en.json`.
-
-## Ligar à Shopify
-
-1. `getProducts()` → query GraphQL `products { nodes { … } }` (os campos já coincidem).
-2. Metafields com namespace `atelie`: `madeira`, `dimensoes`.
-3. `useCart.add/remove` → mutations `cartCreate` / `cartLinesAdd` / `cartLinesRemove`; guardar `cartId`.
-4. “Finalizar compra” → `cart.checkoutUrl` (hoje vai para `/checkout`, vazio).
 
 ## Notas
 
-- O reveal do título do hero é CSS (começa no primeiro paint, sem esperar pela hidratação); as restantes entradas usam GSAP/ScrollTrigger (`[data-reveal]`).
+- Menu horizontal a partir de 1280px; abaixo disso, botão "Menu".
+- No mobile, o WhatsApp é uma barra fixa no fundo do ecrã (não flutua por cima do conteúdo).
+- Rotas inexistentes mostram a página "não encontrada" no idioma certo (`app/[lang]/[...rest]`).
+- O reveal do título do hero é CSS; as restantes entradas usam GSAP/ScrollTrigger (`[data-reveal]`).
 - `prefers-reduced-motion`: Lenis e animações de entrada desativados.
-- Páginas internas (`/mesas`, `/produtos/…`, `/orcamento`, `/atelie`, `/conta`, `/pesquisa`…) ainda não
-  existem; mostram a página “Em preparação” (`app/not-found.tsx`).

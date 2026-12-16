@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { useCart } from "@/lib/cart-store";
+import { useEffect, useState, type MouseEvent } from "react";
 import { lockScroll, scrollToTarget } from "@/lib/scroll";
 import { useI18n } from "@/lib/i18n/provider";
-import { SITE, whatsappUrl } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { useUI } from "@/lib/ui-store";
 import { cn } from "@/lib/utils";
+import { EXTERNAL, whatsappLink } from "@/lib/whatsapp";
 import { buttonClasses } from "../ui/Button";
-import { BagIcon, CloseIcon, SearchIcon, UserIcon } from "../ui/Icons";
+import { WhatsAppIcon } from "../ui/Icons";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
@@ -24,13 +24,10 @@ export function Header() {
   const isHome = pathname === href("/");
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const searchInput = useRef<HTMLInputElement>(null);
 
   const menuOpen = useUI((s) => s.menuOpen);
   const setMenuOpen = useUI((s) => s.setMenuOpen);
-  const count = useCart((s) => s.lines.length);
-  const openCart = useCart((s) => s.open);
+  const waHref = whatsappLink(dict.whatsapp.general);
 
   // Sólida após 80px; esconde ao descer, reaparece ao subir.
   useEffect(() => {
@@ -53,18 +50,11 @@ export function Header() {
 
   useEffect(() => {
     setMenuOpen(false);
-    setSearchOpen(false);
   }, [pathname, setMenuOpen]);
 
   useEffect(() => {
-    if (searchOpen) searchInput.current?.focus();
-  }, [searchOpen]);
-
-  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setMenuOpen(false);
-      setSearchOpen(false);
+      if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -81,7 +71,7 @@ export function Header() {
     }
   };
 
-  const overlayOpen = menuOpen || searchOpen;
+  const overlayOpen = menuOpen;
   const solid = scrolled || !isHome || overlayOpen;
   const isHidden = hidden && !overlayOpen;
 
@@ -108,14 +98,14 @@ export function Header() {
               <span className="hidden text-label uppercase opacity-80 md:inline">{dict.site.descriptor}</span>
             </Link>
 
-            <nav aria-label={t.mainNav} className="hidden lg:block">
+            <nav aria-label={t.mainNav} className="hidden xl:block">
               <ul className="flex items-center gap-8">
                 {NAV_LINKS.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={href(l.href)}
                       onClick={(e) => onNavClick(e, l.href)}
-                      className={cn("text-label-lg uppercase transition-colors duration-300", linkHover)}
+                      className={cn("whitespace-nowrap text-label-lg uppercase transition-colors duration-300", linkHover)}
                     >
                       {l.label}
                     </Link>
@@ -125,63 +115,26 @@ export function Header() {
             </nav>
 
             <div className="-mr-2 flex items-center md:-mr-3">
-              <button
-                type="button"
-                onClick={() => setSearchOpen((v) => !v)}
-                aria-expanded={searchOpen}
-                aria-controls="pesquisa"
-                aria-label={searchOpen ? t.closeSearch : t.search}
-                className="hidden h-11 w-11 items-center justify-center transition-colors hover:text-walnut md:inline-flex"
-              >
-                {searchOpen ? <CloseIcon /> : <SearchIcon />}
-              </button>
               <LanguageSwitcher className="mr-2 hidden md:flex" />
-              <Link
-                href={href("/conta")}
-                aria-label={t.account}
-                className="hidden h-11 w-11 items-center justify-center transition-colors hover:text-walnut md:inline-flex"
+              <a
+                href={waHref}
+                {...EXTERNAL}
+                className={buttonClasses("primary", "hidden min-h-[40px] px-5 py-3 md:inline-flex")}
               >
-                <UserIcon />
-              </Link>
-              <button
-                type="button"
-                onClick={openCart}
-                aria-label={t.openCart(count)}
-                className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 px-2 transition-colors hover:text-walnut"
-              >
-                <BagIcon />
-                <span className="text-label tabular-nums">{count}</span>
-              </button>
+                <WhatsAppIcon size={16} />
+                {t.whatsapp}
+                <span className="sr-only"> ({dict.a11y.newWindow})</span>
+              </a>
               <button
                 type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
                 aria-expanded={menuOpen}
                 aria-controls="menu-mobile"
-                className="inline-flex h-11 items-center pl-3 pr-2 text-label-lg uppercase lg:hidden"
+                className="inline-flex h-11 items-center pl-3 pr-2 text-label-lg uppercase xl:hidden"
               >
                 {menuOpen ? t.close : t.menu}
               </button>
             </div>
-          </div>
-
-          {/* Pesquisa */}
-          <div id="pesquisa" hidden={!searchOpen} className="border-t border-sand px-gutter py-6">
-            <form action={href("/pesquisa")} method="get" role="search" className="flex items-end gap-6">
-              <label htmlFor="q" className="sr-only">
-                {t.searchLabel}
-              </label>
-              <input
-                ref={searchInput}
-                id="q"
-                name="q"
-                type="search"
-                placeholder={t.searchPlaceholder}
-                className="w-full border-b border-ink/30 bg-transparent pb-3 text-xl text-ink placeholder:text-ink/60 focus:border-ink focus:outline-none md:text-2xl"
-              />
-              <button type="submit" className={buttonClasses("primary", "shrink-0")}>
-                {t.search}
-              </button>
-            </form>
           </div>
         </div>
       </header>
@@ -191,7 +144,7 @@ export function Header() {
         id="menu-mobile"
         inert={!menuOpen}
         className={cn(
-          "fixed inset-0 z-30 flex flex-col overflow-y-auto bg-bone px-gutter pb-10 pt-32 text-ink transition-opacity duration-500 ease-out2 lg:hidden",
+          "fixed inset-0 z-30 flex flex-col overflow-y-auto bg-bone px-gutter pb-10 pt-32 text-ink transition-opacity duration-500 ease-out2 xl:hidden",
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >
@@ -213,26 +166,11 @@ export function Header() {
         </nav>
         <div className="mt-auto flex flex-col gap-6 pt-12">
           <LanguageSwitcher className="-ml-1" />
-          <Link href={href("/orcamento")} className={buttonClasses("primary", "w-full")} onClick={() => setMenuOpen(false)}>
-            {t.quote}
-          </Link>
-          <ul className="grid grid-cols-3 gap-4 text-label uppercase">
-            <li>
-              <Link href={href("/pesquisa")} className="inline-flex min-h-11 items-center gap-2 hover:text-walnut">
-                <SearchIcon size={16} /> {t.search}
-              </Link>
-            </li>
-            <li>
-              <Link href={href("/conta")} className="inline-flex min-h-11 items-center gap-2 hover:text-walnut">
-                <UserIcon size={16} /> {t.account}
-              </Link>
-            </li>
-            <li>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-walnut">
-                WhatsApp
-              </a>
-            </li>
-          </ul>
+          <a href={waHref} {...EXTERNAL} className={buttonClasses("primary", "w-full")} onClick={() => setMenuOpen(false)}>
+            <WhatsAppIcon size={18} />
+            {t.whatsapp}
+            <span className="sr-only"> ({dict.a11y.newWindow})</span>
+          </a>
         </div>
       </div>
     </>

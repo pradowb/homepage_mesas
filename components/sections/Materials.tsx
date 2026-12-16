@@ -57,7 +57,7 @@ export function Materials({ lang }: { lang: Locale }) {
 
   return (
     <section id="materiais" aria-labelledby="materiais-titulo" className="section px-gutter">
-      <SectionHeader id="materiais-titulo" number="04" label={t.label} title={<Em parts={t.title} />} intro={t.intro} />
+      <SectionHeader id="materiais-titulo" number="03" label={t.label} title={<Em parts={t.title} />} intro={t.intro} />
       <div className="mt-14 space-y-16 md:mt-24 md:space-y-24">
         <SwatchGroup id="madeiras" title={t.woodsTitle} items={t.woods} images={WOOD_IMAGES} />
         <SwatchGroup id="resinas" title={t.resinsTitle} items={t.resins} images={RESIN_IMAGES} />

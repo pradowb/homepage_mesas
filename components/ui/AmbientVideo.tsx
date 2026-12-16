@@ -9,7 +9,7 @@ interface AmbientVideoProps {
   poster: string;
   /** Descrição para leitores de ecrã (o vídeo não tem som nem texto). */
   label: string;
-  /** Imagem estática usada se o vídeo não puder ser reproduzido. */
+  /** Imagem estática usada se o vídeo não puder ser reproduzido. Por omissão, o poster. */
   fallbackSrc?: string;
   sizes: string;
   /** Só reproduz quando `true` (ex.: etapa ativa num carrossel). Por omissão, sempre que visível. */
@@ -19,8 +19,10 @@ interface AmbientVideoProps {
 
 /**
  * Vídeo ambiente em loop, sem som nem controlos, com `fill` (o pai define proporção e position: relative).
- * - Arranca só quando entra no ecrã (IntersectionObserver) e pausa quando sai.
- * - Com prefers-reduced-motion: não reproduz, fica o poster.
+ * - Só carrega quando está visível e ativo: até lá não tem `src` (nada é descarregado), só o poster.
+ * - Reproduz enquanto está visível e ativo; pausa quando sai do ecrã ou deixa de estar ativo.
+ *   Um vídeo escondido com `display: none` (ex.: versão desktop no mobile) nunca conta como visível.
+ * - Com prefers-reduced-motion: nunca carrega o vídeo, fica só o poster.
  */
 export function AmbientVideo({ src, poster, label, fallbackSrc, sizes, active = true, className }: AmbientVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -28,6 +30,7 @@ export function AmbientVideo({ src, poster, label, fallbackSrc, sizes, active = 
   const [reduced, setReduced] = useState(true);
   const [inView, setInView] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -53,9 +56,14 @@ export function AmbientVideo({ src, poster, label, fallbackSrc, sizes, active = 
   const shouldPlayRef = useRef(shouldPlay);
   shouldPlayRef.current = shouldPlay;
 
+  // Primeira vez que deve tocar: atribui o `src`. Depois de carregado, mantém-se (não volta a descarregar).
+  useEffect(() => {
+    if (shouldPlay) setLoaded(true);
+  }, [shouldPlay]);
+
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !loaded) return;
     if (shouldPlay) {
       el.play().catch(() => {
         /* autoplay bloqueado: fica o poster */
@@ -63,27 +71,26 @@ export function AmbientVideo({ src, poster, label, fallbackSrc, sizes, active = 
     } else {
       el.pause();
     }
-  }, [shouldPlay]);
+  }, [shouldPlay, loaded]);
 
-  if (failed && fallbackSrc) {
-    return <Media src={fallbackSrc} alt={label} sizes={sizes} className={className} />;
+  if (failed) {
+    return <Media src={fallbackSrc ?? poster} alt={label} sizes={sizes} className={className} />;
   }
 
   return (
     <video
       ref={ref}
-      src={src}
+      src={loaded ? src : undefined}
       poster={poster}
       role="img"
       aria-label={label}
-      autoPlay={!reduced}
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       disablePictureInPicture
       disableRemotePlayback
-      // O atributo autoplay pode disparar fora do ecrã; quem manda é o IntersectionObserver.
+      // Segurança: se o browser arrancar o vídeo por si, só continua se for para tocar.
       onPlay={(e) => {
         if (!shouldPlayRef.current) e.currentTarget.pause();
       }}

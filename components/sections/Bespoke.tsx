@@ -1,10 +1,11 @@
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
-import { whatsappUrl } from "@/lib/site";
-import { ArrowLink, ButtonLink } from "../ui/Button";
+import { getDictionary, type Locale } from "@/lib/i18n";
+import { EXTERNAL, whatsappLink } from "@/lib/whatsapp";
+import { buttonClasses } from "../ui/Button";
 import { Em } from "../ui/Em";
 import { Media } from "../ui/Media";
+import { StickyIfFits } from "../ui/StickyIfFits";
 
-/** Split: imagem à esquerda no desktop, imagem primeiro no mobile. */
+/** Split: imagem à esquerda no desktop (fixa enquanto se leem os passos), imagem primeiro no mobile. */
 export function Bespoke({ lang }: { lang: Locale }) {
   const dict = getDictionary(lang);
   const t = dict.bespoke;
@@ -12,13 +13,19 @@ export function Bespoke({ lang }: { lang: Locale }) {
   return (
     <section id="sob-medida" aria-labelledby="sob-medida-titulo" className="section px-gutter">
       <div className="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-sand pt-6">
-        <div data-reveal className="relative col-span-12 aspect-[4/5] overflow-hidden lg:col-span-6 lg:aspect-auto lg:min-h-[44rem]">
-          <Media alt={t.imageAlt} sizes="(min-width: 1024px) 46vw, 100vw" />
-        </div>
+        {/* Desktop: 3:4 na largura da coluna, sem esticar até à altura do texto; fica fixa abaixo do cabeçalho
+            (4.5rem + 1.5rem = 96px) enquanto se leem os passos, e para no fim da secção (fim da grelha).
+            Só fica fixa se couber inteira no ecrã. Tablet/telemóvel: largura toda, 3:4, sem fixar.
+            A foto já é 3:4, por isso não há corte: tampo e pés aparecem inteiros. */}
+        <StickyIfFits top={96} stickyClassName="lg:sticky lg:top-[6rem]" className="col-span-12 lg:col-span-6 lg:self-start">
+          <div data-reveal className="relative aspect-[3/4] w-full overflow-hidden bg-sand">
+            <Media src="/images/sob-medida-mesa-flores.png" alt={t.imageAlt} sizes="(min-width: 1024px) 46vw, 90vw" />
+          </div>
+        </StickyIfFits>
 
         <div className="col-span-12 flex flex-col lg:col-span-5 lg:col-start-8">
           <p data-reveal className="text-label uppercase text-ink/70">
-            <span className="tabular-nums">03</span>
+            <span className="tabular-nums">02</span>
             <span aria-hidden="true" className="mx-3">—</span>
             {t.label}
           </p>
@@ -42,10 +49,10 @@ export function Bespoke({ lang }: { lang: Locale }) {
           </ol>
 
           <div data-reveal className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
-            <ButtonLink href={localePath(lang, "/orcamento")}>{t.quote}</ButtonLink>
-            <ArrowLink href={whatsappUrl(dict.whatsapp.bespoke)} external>
-              {t.whatsapp}
-            </ArrowLink>
+            <a href={whatsappLink(dict.whatsapp.order)} {...EXTERNAL} className={buttonClasses("primary")}>
+              {t.order}
+              <span className="sr-only"> ({dict.a11y.newWindow})</span>
+            </a>
           </div>
           <p data-reveal className="mt-8 max-w-prose text-sm text-ink/75">
             {t.professionals}

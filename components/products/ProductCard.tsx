@@ -1,16 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
-import { useCart } from "@/lib/cart-store";
 import { useI18n } from "@/lib/i18n/provider";
 import { formatPrice, getMetafield } from "@/lib/shopify/products";
 import type { Product, ShopifyImage } from "@/lib/shopify/types";
+import { isPlaceholder } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { EXTERNAL, whatsappLink } from "@/lib/whatsapp";
 import { buttonClasses } from "../ui/Button";
+import { WhatsAppIcon } from "../ui/Icons";
 
 const SIZES = "(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 82vw";
+const SIZES_WIDE = "(min-width: 1024px) 62vw, (min-width: 768px) 92vw, 92vw";
+
+/**
+ * Cartão largo (foto horizontal): 3:2 no telemóvel e no tablet. No computador ocupa 2 das 3 colunas e a foto
+ * fica com a altura da foto 4:5 do cartão vizinho: 1,25 × largura de uma coluna = 0,625 × (largura do cartão − gap).
+ * O `padding-top` em % é relativo à largura do cartão; o gap entre colunas é 1.5rem (`md:gap-x-6` em ReadyProducts).
+ * A foto fica mais panorâmica do que 3:2, por isso o corte faz-se só no topo (`object-bottom`): tampo e pés inteiros.
+ */
+const WIDE_MEDIA = "aspect-[3/2] lg:aspect-auto lg:pt-[calc(62.5%-0.9375rem)]";
 const ZOOM = "transition-transform duration-[1400ms] ease-out2 group-hover/media:scale-[1.04]";
 
 /**
@@ -19,15 +29,15 @@ const ZOOM = "transition-transform duration-[1400ms] ease-out2 group-hover/media
  * - touch: mini-carrossel com swipe (scroll-snap nativo) e 2 indicadores.
  */
 function ProductMedia({
-  href,
   image,
   hoverImage,
   badges,
+  wide = false,
 }: {
-  href: string;
   image: ShopifyImage;
   hoverImage?: ShopifyImage;
   badges: ReactNode;
+  wide?: boolean;
 }) {
   const { t } = useI18n();
   const trackRef = useRef<HTMLDivElement>(null);
@@ -35,10 +45,16 @@ function ProductMedia({
 
   if (!hoverImage) {
     return (
-      <Link href={href} tabIndex={-1} className="group/media relative block aspect-[4/5] overflow-hidden bg-sand">
-        <Image src={image.url} alt={image.altText} fill sizes={SIZES} className={cn("object-cover object-center", ZOOM)} />
+      <div className={cn("group/media relative block overflow-hidden bg-sand", wide ? WIDE_MEDIA : "aspect-[4/5]")}>
+        <Image
+          src={image.url}
+          alt={image.altText}
+          fill
+          sizes={wide ? SIZES_WIDE : SIZES}
+          className={cn("object-cover", wide ? "object-bottom" : "object-center", ZOOM)}
+        />
         {badges}
-      </Link>
+      </div>
     );
   }
 
@@ -54,7 +70,7 @@ function ProductMedia({
 
   return (
     <div className="relative">
-      <Link href={href} tabIndex={-1} className="group/media relative block aspect-[4/5] overflow-hidden bg-sand">
+      <div className="group/media relative block aspect-[4/5] overflow-hidden bg-sand">
         <div
           ref={trackRef}
           onScroll={onScroll}
@@ -75,7 +91,7 @@ function ProductMedia({
           </div>
         </div>
         {badges}
-      </Link>
+      </div>
 
       {/* indicadores: só em touch */}
       <div className="absolute inset-x-0 bottom-2 flex justify-center can-hover:hidden">
@@ -102,43 +118,28 @@ function ProductMedia({
   );
 }
 
-export function ProductCard({ product, className }: { product: Product; className?: string }) {
-  const { lang, href: localize, t: dict } = useI18n();
+/**
+ * Card de mesa pronta. A compra faz-se pelo WhatsApp, com a mensagem já preenchida com o nome da mesa.
+ * Medidas, madeira e preço só aparecem quando estão preenchidos nos dados (sem placeholders [ ]).
+ */
+export function ProductCard({ product, className, wide = false }: { product: Product; className?: string; wide?: boolean }) {
+  const { lang, t: dict } = useI18n();
   const t = dict.product;
   const variant = product.variants.nodes[0];
-  const inCart = useCart((s) => s.lines.some((l) => l.variantId === variant.id));
-  const add = useCart((s) => s.add);
-  const open = useCart((s) => s.open);
 
   const sold = !product.availableForSale || !variant.availableForSale;
   const image = product.featuredImage;
   const hoverImage = product.images.nodes.find((img) => img.url !== image.url);
   const wood = getMetafield(product, "madeira");
   const dims = getMetafield(product, "dimensoes");
-  const href = localize(`/produtos/${product.handle}`);
-
-  const onAdd = () => {
-    // peça única: quantidade máxima 1 (o store ignora duplicados)
-    if (!inCart) {
-      add({
-        variantId: variant.id,
-        productId: product.id,
-        handle: product.handle,
-        title: product.title,
-        subtitle: [wood && `${t.woodPrefix} ${wood}`, dims].filter(Boolean).join(" · "),
-        price: variant.price,
-        image,
-      });
-    }
-    open();
-  };
+  const price = variant.price.amount;
 
   return (
     <article data-reveal className={cn("flex flex-col", className)} aria-labelledby={`p-${product.handle}`}>
       <ProductMedia
-        href={href}
         image={image}
-        hoverImage={hoverImage}
+        hoverImage={wide ? undefined : hoverImage}
+        wide={wide}
         badges={
           <span className="pointer-events-none absolute left-3 right-3 top-3 flex flex-wrap items-start gap-1">
             <span className="bg-bone px-2 py-1 text-label uppercase text-ink">{t.unique}</span>
@@ -149,46 +150,48 @@ export function ProductCard({ product, className }: { product: Product; classNam
 
       <div className="mt-5 flex flex-1 flex-col">
         <h3 id={`p-${product.handle}`} className="text-lg font-medium leading-snug">
-          <Link href={href} className="transition-colors duration-300 hover:text-walnut">
-            {product.title}
-          </Link>
+          {product.title}
         </h3>
 
-        <dl className="mt-4 border-t border-sand text-sm">
-          {dims && (
-            <div className="flex justify-between gap-4 border-b border-sand py-2.5">
-              <dt className="text-ink/70">{t.dimensions}</dt>
-              <dd className="tabular-nums">{dims}</dd>
-            </div>
-          )}
-          {wood && (
-            <div className="flex justify-between gap-4 border-b border-sand py-2.5">
-              <dt className="text-ink/70">{t.wood}</dt>
-              <dd>{wood}</dd>
-            </div>
-          )}
-        </dl>
+        {(!isPlaceholder(dims) || !isPlaceholder(wood)) && (
+          <dl className="mt-4 border-t border-sand text-sm">
+            {!isPlaceholder(dims) && (
+              <div className="flex justify-between gap-4 border-b border-sand py-2.5">
+                <dt className="text-ink/70">{t.dimensions}</dt>
+                <dd className="tabular-nums">{dims}</dd>
+              </div>
+            )}
+            {!isPlaceholder(wood) && (
+              <div className="flex justify-between gap-4 border-b border-sand py-2.5">
+                <dt className="text-ink/70">{t.wood}</dt>
+                <dd>{wood}</dd>
+              </div>
+            )}
+          </dl>
+        )}
 
-        <p className={cn("mt-4 text-label-lg uppercase tabular-nums", sold && "text-ink/60")}>
-          {formatPrice(variant.price.amount, variant.price.currencyCode, lang)}
-        </p>
+        {price !== null && (
+          <p className={cn("mt-4 text-label-lg uppercase tabular-nums", sold && "text-ink/60")}>
+            {formatPrice(price, variant.price.currencyCode, lang)}
+          </p>
+        )}
 
         <div className="mt-auto pt-5">
-          <button
-            type="button"
-            onClick={onAdd}
-            disabled={sold}
-            aria-label={
-              sold
-                ? t.ariaSold(product.title)
-                : inCart
-                  ? t.ariaInCart(product.title)
-                  : t.ariaAdd(product.title)
-            }
-            className={buttonClasses("primary", "w-full")}
-          >
-            {sold ? t.sold : inCart ? t.inCart : t.add}
-          </button>
+          {sold ? (
+            <button type="button" disabled aria-label={t.ariaSold(product.title)} className={buttonClasses("primary", "w-full")}>
+              {t.sold}
+            </button>
+          ) : (
+            <a
+              href={whatsappLink(dict.whatsapp.buy(product.title))}
+              {...EXTERNAL}
+              aria-label={`${t.ariaBuy(product.title)} (${dict.a11y.newWindow})`}
+              className={buttonClasses("primary", "w-full")}
+            >
+              <WhatsAppIcon size={18} />
+              {t.buy}
+            </a>
+          )}
         </div>
       </div>
     </article>

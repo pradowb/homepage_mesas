@@ -10,17 +10,34 @@ import { Media } from "../ui/Media";
 import { SectionHeader } from "../ui/SectionHeader";
 
 /**
- * Desktop (≥1024px): imagem sticky que troca conforme a etapa ativa.
- * Mobile/tablet: lista vertical simples.
+ * Desktop (≥1024px): painel sticky que troca para o vídeo/imagem da etapa ativa.
+ * Mobile/tablet: lista vertical; as etapas com vídeo mostram-no junto do seu texto.
+ * Todos os vídeos em 4:5 com object-cover; só carrega e toca o que está visível (ver AmbientVideo).
  */
 
-/** Vídeos das etapas 04 e 05 (índices 3 e 4). As etapas 01–03 continuam com placeholder. */
-const STEP_VIDEOS: Partial<Record<number, { src: string; poster: string; fallback?: string; position: string }>> = {
-  3: {
+type StepVideo = { src: string; poster: string; fallback?: string; position: string };
+
+/** Vídeos por índice de etapa: 02 (1), 03 (2), 04 (3) e 05 (4). A etapa 01 continua com placeholder. */
+const STEP_VIDEOS: Partial<Record<number, StepVideo>> = {
+  // Etapa 02 — resina branca com pinhas a curar (vídeo que antes estava na etapa 04)
+  1: {
     src: "/video/processo-04-vazamento-resina.mp4",
     poster: "/video/processo-04-vazamento-resina-poster.jpg",
     fallback: "/img/processo-04-vazamento-resina.jpg",
     position: "object-[50%_40%]",
+  },
+  // Etapa 03 — aplainar o tampo com fresadora sobre guias. Vídeo vertical; o recorte a 40% mantém o artesão e a fresadora.
+  2: {
+    src: "/video/03.mp4",
+    poster: "/video/03-poster.jpg",
+    position: "object-[50%_40%]",
+  },
+  // Etapa 04 — vazamento da resina. Vídeo 16:9: o recorte a 70% mantém o balde, o fio de resina e o artesão.
+  // O nome do ficheiro tem um espaço ("processo 04.01.mp4"), daí o %20.
+  3: {
+    src: "/video/processo%2004.01.mp4",
+    poster: "/video/processo%2004.01-poster.jpg",
+    position: "object-[70%_50%]",
   },
   4: {
     src: "/video/processo-05-acabamento-lixagem.mp4",
@@ -55,7 +72,7 @@ export function Process() {
       <SectionHeader
         dark
         id="processo-titulo"
-        number="05"
+        number="04"
         label={t.label}
         title={<Em parts={t.title} />}
         intro={t.intro}
@@ -122,6 +139,19 @@ export function Process() {
                 <p className={cn("mt-3 max-w-prose", active === i ? "text-bone/80" : "text-bone/80 lg:text-bone/55")}>
                   {s.text}
                 </p>
+                {/* Mobile/tablet: o vídeo da etapa junto do texto (no desktop está no painel sticky) */}
+                {STEP_VIDEOS[i] && (
+                  <div className="relative mt-6 aspect-[4/5] w-full overflow-hidden sm:max-w-[28rem] lg:hidden">
+                    <AmbientVideo
+                      src={STEP_VIDEOS[i].src}
+                      poster={STEP_VIDEOS[i].poster}
+                      fallbackSrc={STEP_VIDEOS[i].fallback}
+                      label={s.alt}
+                      sizes="(min-width: 640px) 28rem, 80vw"
+                      className={STEP_VIDEOS[i].position}
+                    />
+                  </div>
+                )}
               </div>
             </li>
           ))}

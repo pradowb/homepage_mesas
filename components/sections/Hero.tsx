@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
+import { whatsappLink } from "@/lib/whatsapp";
 import { ArrowLink, ButtonLink } from "../ui/Button";
 
 /**
@@ -52,7 +53,10 @@ export function Hero({ lang }: { lang: Locale }) {
           <p className="max-w-[36ch] text-base text-ink/75 md:text-lg">{t.hero.intro}</p>
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
             <ButtonLink href={localePath(lang, "/#prontas")}>{t.hero.primary}</ButtonLink>
-            <ArrowLink href={localePath(lang, "/orcamento")}>{t.hero.secondary}</ArrowLink>
+            <ArrowLink href={whatsappLink(t.whatsapp.order)} external>
+              {t.hero.secondary}
+              <span className="sr-only"> ({t.a11y.newWindow})</span>
+            </ArrowLink>
           </div>
         </div>
       </div>

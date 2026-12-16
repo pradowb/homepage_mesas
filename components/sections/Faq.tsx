@@ -16,7 +16,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-titulo" className="section px-gutter">
       <SectionHeader
         id="faq-titulo"
-        number="09"
+        number="06"
         label={t.label}
         title={<Em parts={t.title} />}
       />

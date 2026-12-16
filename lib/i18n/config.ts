@@ -12,7 +12,7 @@ export const INTL_LOCALE: Record<Locale, string> = { pt: "pt-PT", en: "en-IE" };
 export const OG_LOCALE: Record<Locale, string> = { pt: "pt_PT", en: "en_GB" };
 
 /**
- * Português vive na raiz (`/`, `/#prontas`, `/orcamento`); inglês em `/en`.
+ * Português vive na raiz (`/`, `/#prontas`, `/privacidade`); inglês em `/en`.
  * Links externos, mailto, etc. passam sem alteração.
  */
 export function localePath(lang: Locale, href: string): string {
@@ -22,10 +22,10 @@ export function localePath(lang: Locale, href: string): string {
   return `/${lang}${href}`;
 }
 
-/** Remove o prefixo de idioma de um pathname do browser (`/en/mesas` → `/mesas`). */
+/** Remove o prefixo de idioma de um pathname do browser (`/en/privacidade` → `/privacidade`). */
 export function stripLocale(pathname: string): string {
+  // inclui o idioma por omissão: no servidor o pathname é a rota interna reescrita (`/pt/...`)
   for (const l of LOCALES) {
-    if (l === DEFAULT_LOCALE) continue;
     if (pathname === `/${l}`) return "/";
     if (pathname.startsWith(`/${l}/`)) return pathname.slice(l.length + 1);
   }

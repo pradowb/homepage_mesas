@@ -25,6 +25,18 @@
       "images": {
         "/images/mesa-centro-resina-verde-agua.webp": "Coffee table in reddish solid wood with two veins of translucent aqua green resin and a trapezoidal wooden base, on a sisal rug in a living room with a sofa and natural light"
       }
+    },
+    "mesa-de-centro-resina-preta": {
+      "title": "Black Resin Coffee Table",
+      "images": {
+        "/images/mesa-resina-preta.png": "Coffee table in pale solid wood with a wide band of glossy black resin and trapezoidal black steel legs, in a living room"
+      }
+    },
+    "mesa-de-centro-resina-ambar": {
+      "title": "Amber Resin Coffee Table",
+      "images": {
+        "/images/mesa-resina-ambar.png": "Coffee table in pale solid wood with natural knots, a central band of translucent amber resin and black steel legs"
+      }
     }
   }
 }

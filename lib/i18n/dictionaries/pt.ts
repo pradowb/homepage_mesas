@@ -1,19 +1,17 @@
 /**
  * Textos em português (idioma por omissão). O inglês (`en.ts`) tem de seguir exatamente esta forma.
- * Tudo o que está entre [ ] é placeholder a substituir pelo ateliê (não foram inventados dados reais).
+ * Valores entre [ ] são dados por preencher pelo ateliê: enquanto assim estiverem, não aparecem no site.
  *
  * Títulos com ênfase: [antes, em itálico, depois] → "Prontas a <em>entregar</em>."
  */
 
 export type Emphasis = [string, string, string];
-export type GuaranteeIcon = "truck" | "shield" | "lock" | "mark";
 
 export const pt = {
   meta: {
     title: "Mesas em madeira maciça e resina, feitas à mão em Portugal",
     description:
       "Ateliê português de mesas em madeira maciça e resina epóxi. Peças únicas prontas a entregar e mesas por medida para casas, arquitetos e designers de interiores.",
-    checkout: "Finalizar compra",
   },
 
   site: {
@@ -22,14 +20,16 @@ export const pt = {
       "Mesa Resina Branca com Pinhas: madeira maciça clara com faixa central de resina branca translúcida e três pinhas incrustadas, em luz natural",
   },
 
+  // Mensagens pré-preenchidas do WhatsApp (o link é gerado em `lib/whatsapp.ts`)
   whatsapp: {
     general: "Olá, gostaria de saber mais sobre as vossas mesas.",
-    bespoke: "Olá, gostaria de pedir um orçamento para uma mesa por medida.",
-    talk: "Olá, gostaria de falar sobre uma mesa.",
+    order: "Olá, gostaria de encomendar uma mesa por medida.\nTipo de mesa:\nMedidas:\nCidade:",
+    buy: (table: string) => `Olá, tenho interesse na ${table}. Ainda está disponível?`,
   },
 
   a11y: {
     skip: "Saltar para o conteúdo",
+    newWindow: "abre numa nova janela",
   },
 
   language: {
@@ -46,6 +46,7 @@ export const pt = {
     { href: "/#prontas", label: "Mesas prontas" },
     { href: "/#sob-medida", label: "Sob medida" },
     { href: "/#materiais", label: "Materiais" },
+    { href: "/#processo", label: "Processo" },
     { href: "/#atelie", label: "O Ateliê" },
   ],
 
@@ -53,57 +54,29 @@ export const pt = {
     home: "página inicial",
     mainNav: "Principal",
     mobileNav: "Menu",
-    search: "Pesquisar",
-    closeSearch: "Fechar pesquisa",
-    searchLabel: "Pesquisar mesas",
-    searchPlaceholder: "Pesquisar por madeira, resina ou tipo de mesa",
-    account: "Conta",
-    openCart: (count: number) => `Abrir carrinho, ${count} ${count === 1 ? "peça" : "peças"}`,
     menu: "Menu",
     close: "Fechar",
-    quote: "Pedir orçamento",
+    whatsapp: "Falar no WhatsApp",
   },
 
   footer: {
     tagline: "Mesas em madeira maciça e resina epóxi, desenhadas e feitas à mão em Portugal.",
-    contacts: "Contactos",
-    columns: [
-      {
-        title: "Loja",
-        links: [
-          { href: "/mesas/jantar", label: "Mesas de jantar" },
-          { href: "/mesas/centro", label: "Mesas de centro" },
-          { href: "/mesas/consolas", label: "Consolas" },
-          { href: "/mesas/bancadas", label: "Bancadas" },
-          { href: "/orcamento", label: "Sob medida" },
-        ],
-      },
-      {
-        title: "Ateliê",
-        links: [
-          { href: "/atelie", label: "Sobre nós" },
-          { href: "/#processo", label: "Processo" },
-          { href: "/#materiais", label: "Materiais" },
-          { href: "/profissionais", label: "Arquitetos e designers" },
-        ],
-      },
-      {
-        title: "Apoio",
-        links: [
-          { href: "/entregas", label: "Entregas e instalação" },
-          { href: "/cuidados", label: "Cuidados e manutenção" },
-          { href: "/garantia", label: "Garantia" },
-          { href: "/#faq", label: "Perguntas frequentes" },
-        ],
-      },
+    navTitle: "Navegação",
+    links: [
+      { href: "/#prontas", label: "Mesas prontas" },
+      { href: "/#sob-medida", label: "Sob medida" },
+      { href: "/#materiais", label: "Materiais" },
+      { href: "/#processo", label: "Processo" },
+      { href: "/#atelie", label: "O Ateliê" },
+      { href: "/#faq", label: "Perguntas frequentes" },
+      { href: "/#contacto", label: "Contacto" },
     ],
+    contacts: "Contactos",
     legal: {
       privacy: "Privacidade",
-      terms: "Termos e condições",
-      cookies: "Cookies",
       complaints: "Livro de Reclamações",
     },
-    whatsappFloat: "Falar connosco no WhatsApp (abre numa nova janela)",
+    whatsappFloat: "Falar no WhatsApp",
   },
 
   hero: {
@@ -111,20 +84,8 @@ export const pt = {
     lines: ["Madeira,", "resina e", "tempo."],
     intro:
       "Mesas em madeira maciça e resina epóxi, desenhadas e feitas à mão no nosso ateliê. Prontas a entregar, ou criadas à medida do seu espaço.",
-    primary: "Comprar mesas prontas",
-    secondary: "Criar a minha mesa",
-  },
-
-  categories: {
-    label: "Categorias",
-    title: ["Uma mesa para ", "cada", " divisão."] as Emphasis,
-    cta: "Ver coleção",
-    items: [
-      { handle: "jantar", title: "Jantar", alt: "Mesa de jantar em madeira maciça e resina numa sala com luz natural" },
-      { handle: "centro", title: "Centro", alt: "Mesa de centro baixa em madeira e resina numa sala de estar" },
-      { handle: "consolas", title: "Consolas", alt: "Consola estreita em madeira e resina encostada a uma parede clara" },
-      { handle: "bancadas", title: "Bancadas", alt: "Bancada de cozinha em madeira maciça com resina" },
-    ],
+    primary: "Ver mesas prontas",
+    secondary: "Encomendar a minha mesa",
   },
 
   ready: {
@@ -132,7 +93,6 @@ export const pt = {
     title: ["Prontas a ", "entregar", "."] as Emphasis,
     intro:
       "Cada mesa existe numa única unidade. Quando é vendida, não volta a ser feita igual — a prancha de origem não se repete.",
-    cta: "Ver todas as mesas",
   },
 
   product: {
@@ -140,54 +100,16 @@ export const pt = {
     sold: "Vendida",
     dimensions: "Medidas",
     wood: "Madeira",
-    woodPrefix: "Madeira",
-    add: "Adicionar ao carrinho",
-    inCart: "No carrinho",
+    buy: "Comprar pelo WhatsApp",
+    ariaBuy: (title: string) => `Comprar ${title} pelo WhatsApp`,
     ariaSold: (title: string) => `${title} — vendida`,
-    ariaInCart: (title: string) => `${title} já está no carrinho — ver carrinho`,
-    ariaAdd: (title: string) => `Adicionar ${title} ao carrinho`,
     imageOf: (i: number, n: number) => `Ver imagem ${i} de ${n}`,
-  },
-
-  cart: {
-    title: "Carrinho",
-    close: "Fechar carrinho",
-    empty: "O seu carrinho está vazio.",
-    emptyText: "Cada mesa da coleção é uma peça única, pronta a entregar.",
-    browse: "Ver mesas prontas",
-    unique: "Peça única",
-    remove: "Remover",
-    ariaRemove: (title: string) => `Remover ${title} do carrinho`,
-    subtotal: "Subtotal",
-    shippingNote: "Entrega e instalação calculadas no checkout.",
-    checkout: "Finalizar compra",
-  },
-
-  guarantees: {
-    label: "Garantias",
-    items: [
-      {
-        icon: "truck" as GuaranteeIcon,
-        title: "Entrega e instalação",
-        text: "Entregamos e montamos cada peça em Portugal continental, com a nossa equipa.",
-      },
-      {
-        icon: "shield" as GuaranteeIcon,
-        title: "Garantia",
-        text: "Garantia de [X] anos na estrutura e no acabamento, com manutenção acompanhada.",
-      },
-      {
-        icon: "mark" as GuaranteeIcon,
-        title: "Peça única",
-        text: "Cada mesa existe uma só vez e segue com a ficha dos seus materiais.",
-      },
-    ],
   },
 
   bespoke: {
     label: "Sob medida",
     title: ["Desenhada para o ", "seu", " espaço."] as Emphasis,
-    imageAlt: "Mesa de jantar por encomenda em nogueira, desenhada à medida de uma sala com janela corrida",
+    imageAlt: "Mesa de centro em madeira maciça e resina translúcida com flores secas, com pés em aço preto, numa sala de estar com painel ripado",
     intro:
       "Partimos das medidas, da luz e da forma como vive a divisão. Escolhe connosco a prancha, a madeira e o acabamento da resina — e recebe uma mesa que só existe na sua casa.",
     steps: [
@@ -204,8 +126,7 @@ export const pt = {
         text: "A mesa é feita no ateliê e instalada por nós. Acompanha cada fase por fotografia.",
       },
     ],
-    quote: "Pedir orçamento",
-    whatsapp: "Falar no WhatsApp",
+    order: "Encomendar a minha mesa",
     professionals:
       "Arquitetos e designers de interiores: preparamos desenhos técnicos e amostras físicas para o seu projeto.",
   },
@@ -245,47 +166,22 @@ export const pt = {
       {
         title: "Secagem e estabilização",
         text: "A madeira seca lentamente até ao teor de humidade certo, para não empenar em sua casa.",
-        alt: "Pranchas em secagem com separadores de madeira entre camadas",
+        alt: "Tampo de pranchas de madeira com resina branca translúcida já vazada, com pinhas e ramos de pinheiro no interior, a estabilizar sobre papel de proteção",
       },
       {
         title: "Corte e união",
         text: "Cortamos, aplainamos e unimos as pranchas, preservando o bordo vivo sempre que faz sentido.",
-        alt: "Mãos a aplainar o bordo de uma prancha de carvalho",
+        alt: "Artesão de máscara e óculos de proteção a aplanar um tampo de madeira com faixas de resina com uma fresadora sobre guias, enquanto outra pessoa aspira a serradura",
       },
       {
         title: "Vazamento da resina",
         text: "A resina é vazada em camadas finas e cura durante dias, sem pressa, para ficar estável.",
-        alt: "Artesão a remover bolhas da resina recém-vazada com pinhas e ramos de pinheiro no interior",
+        alt: "Artesão com máscara e luvas a verter resina cor de âmbar de um balde para um molde de madeira, no ateliê",
       },
       {
         title: "Acabamento e entrega",
         text: "Lixagem progressiva, óleo natural e inspeção final. Depois, instalamos a peça connosco.",
         alt: "Lixagem de uma tábua com resina magenta no ateliê",
-      },
-    ],
-  },
-
-  testimonials: {
-    label: "Depoimentos",
-    title: ["Quem ", "vive", " com elas."] as Emphasis,
-    items: [
-      {
-        quote:
-          "[Depoimento a inserir. Espaço para 30 a 50 palavras de um cliente particular sobre a escolha da peça, o acompanhamento do ateliê e a instalação em casa.]",
-        name: "[Nome do cliente]",
-        role: "Cliente particular · [Localidade]",
-      },
-      {
-        quote:
-          "[Depoimento a inserir. Espaço para 30 a 50 palavras de um gabinete de arquitetura sobre o rigor técnico, os desenhos e o cumprimento de prazos em obra.]",
-        name: "[Nome]",
-        role: "Arquitetura · [Gabinete]",
-      },
-      {
-        quote:
-          "[Depoimento a inserir. Espaço para 30 a 50 palavras de um estúdio de design de interiores sobre as amostras, a seleção da madeira e o resultado final.]",
-        name: "[Nome]",
-        role: "Design de interiores · [Estúdio]",
       },
     ],
   },
@@ -298,6 +194,7 @@ export const pt = {
       "Somos um ateliê de marcenaria em Portugal. Fazemos poucas mesas por ano, do primeiro corte ao último acabamento, para que cada uma tenha o tempo de que precisa.",
       "Trabalhamos com madeira maciça e resina como quem trabalha com pedra: a respeitar o que o material já é, e a intervir apenas onde é necessário.",
     ],
+    // REVER (dono): preencher o ano e a localidade. Enquanto ficarem entre [ ], a linha não aparece.
     founded: "Fundado em",
     foundedValue: "[Ano]",
     location: "Localização",
@@ -311,7 +208,7 @@ export const pt = {
     items: [
       {
         q: "Quanto tempo demora uma mesa por encomenda?",
-        a: "Depende da peça e da madeira disponível. Como referência, contamos entre [X] e [Y] semanas desde a aprovação da proposta até à instalação. Indicamos sempre um prazo fechado no orçamento.",
+        a: "Depende da peça e da madeira disponível. Indicamos sempre um prazo fechado no orçamento.",
       },
       {
         q: "As mesas prontas são mesmo peças únicas?",
@@ -343,22 +240,75 @@ export const pt = {
   cta: {
     label: "Contacto",
     title: ["Comece pela ", "conversa", "."] as Emphasis,
-    newsletter: "Newsletter",
-    newsletterText: "Novas peças, antes de chegarem à loja. Sem frequência fixa, sem ruído.",
-    emailLabel: "Endereço de email",
-    emailPlaceholder: "O seu email",
-    subscribe: "Subscrever",
-    ok: "Obrigado. Receberá a próxima peça em primeira mão.",
-    error: "Introduza um endereço de email válido.",
-    consent: "Ao subscrever, aceita a Política de Privacidade. Pode cancelar a qualquer momento.",
-    talkTitle: "Prefere falar já?",
+    talkTitle: "Fale connosco",
     talkText: "Envie-nos as medidas do espaço ou uma fotografia — respondemos pelo WhatsApp.",
     whatsapp: "Falar no WhatsApp",
   },
 
+  /*
+   * Política de privacidade (/privacidade). Texto de base, simples.
+   * REVER (dono) antes de publicar:
+   *  - identificar o responsável pelo tratamento (nome legal, NIF e morada); hoje só aparece o nome do ateliê;
+   *  - confirmar os prazos de conservação dos dados;
+   *  - se o alojamento do site registar dados técnicos (IP, logs) ou se for adicionada análise de tráfego
+   *    ou cookies, acrescentar aqui;
+   *  - de preferência, pedir revisão jurídica.
+   */
+  privacy: {
+    metaTitle: "Política de privacidade",
+    label: "Privacidade",
+    title: ["Política de ", "privacidade", "."] as Emphasis,
+    intro:
+      "Esta página explica que dados pessoais tratamos quando visita este site ou fala connosco pelo WhatsApp.",
+    sections: [
+      {
+        title: "Quem somos",
+        paragraphs: ["O responsável pelo tratamento dos seus dados é o ateliê Rivora, que desenha e faz mesas em Portugal."],
+      },
+      {
+        title: "Dados que recolhemos",
+        paragraphs: [
+          "Este site não tem formulários, contas de cliente nem carrinho de compras, e não lhe pede dados pessoais.",
+          "Quando nos contacta pelo WhatsApp, recebemos o seu número de telefone, o nome do seu perfil e o conteúdo das mensagens que decidir enviar, como medidas, fotografias do espaço ou a cidade.",
+        ],
+      },
+      {
+        title: "Para que os usamos",
+        paragraphs: [
+          "Usamos estes dados apenas para responder ao seu pedido, preparar propostas e, se avançar, produzir, entregar e instalar a sua mesa. Não os vendemos nem os usamos para publicidade.",
+        ],
+      },
+      {
+        title: "WhatsApp",
+        paragraphs: [
+          "Ao carregar num botão de WhatsApp, sai deste site. O WhatsApp é um serviço da WhatsApp Ireland Limited, que trata os dados das conversas de acordo com a sua própria política de privacidade.",
+        ],
+      },
+      {
+        title: "Cookies",
+        paragraphs: ["Este site não usa cookies de publicidade nem de análise de tráfego."],
+      },
+      {
+        title: "Conservação",
+        paragraphs: [
+          "Guardamos as conversas e os dados de encomenda apenas durante o tempo necessário para responder ao seu pedido e cumprir obrigações legais, como as fiscais.",
+        ],
+      },
+      {
+        title: "Os seus direitos",
+        paragraphs: [
+          "Pode pedir acesso, retificação ou apagamento dos seus dados, limitar o seu tratamento ou opor-se a ele, enviando-nos uma mensagem pelo WhatsApp.",
+          "Pode também apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD).",
+        ],
+      },
+    ],
+    contact: "Falar no WhatsApp",
+    back: "Voltar à página inicial",
+  },
+
   notFound: {
-    eyebrow: "Em preparação",
-    title: ["Esta página ainda está a ser ", "feita", "."] as Emphasis,
+    eyebrow: "Página não encontrada",
+    title: ["Esta página ", "não existe", "."] as Emphasis,
     back: "Voltar à página inicial",
   },
 };

@@ -63,7 +63,7 @@
         {
           "namespace": "atelie",
           "key": "dimensoes",
-          "value": "[C×L×A cm]"
+          "value": "36 × 58 × 54 cm"
         }
       ]
     },
@@ -123,7 +123,7 @@
         {
           "namespace": "atelie",
           "key": "dimensoes",
-          "value": "[C×L×A cm]"
+          "value": "102 × 55 × 49 cm"
         }
       ]
     },
@@ -183,7 +183,7 @@
         {
           "namespace": "atelie",
           "key": "dimensoes",
-          "value": "[C×L×A cm]"
+          "value": "70 × 32 × 44 cm"
         }
       ]
     },
@@ -224,6 +224,126 @@
         "nodes": [
           {
             "id": "gid://shopify/ProductVariant/2004",
+            "title": "Default Title",
+            "availableForSale": true,
+            "quantityAvailable": 1,
+            "price": {
+              "amount": null,
+              "currencyCode": "EUR"
+            }
+          }
+        ]
+      },
+      "metafields": [
+        {
+          "namespace": "atelie",
+          "key": "madeira",
+          "value": "[espécie]"
+        },
+        {
+          "namespace": "atelie",
+          "key": "dimensoes",
+          "value": "113 × 56 × 49 cm"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/1005",
+      "handle": "mesa-de-centro-resina-preta",
+      "title": "Mesa de Centro Resina Preta",
+      "productType": "centro",
+      "description": "[Descrição da peça]",
+      "availableForSale": true,
+      "totalInventory": 1,
+      "tags": [
+        "peca-unica"
+      ],
+      "priceRange": {
+        "minVariantPrice": {
+          "amount": null,
+          "currencyCode": "EUR"
+        }
+      },
+      "featuredImage": {
+        "url": "/images/mesa-resina-preta.png",
+        "altText": "Mesa de centro em madeira maciça clara com faixa larga de resina preta brilhante e pés trapezoidais em aço preto, numa sala de estar",
+        "width": 1536,
+        "height": 1024
+      },
+      "images": {
+        "nodes": [
+          {
+            "url": "/images/mesa-resina-preta.png",
+            "altText": "Mesa de centro em madeira maciça clara com faixa larga de resina preta brilhante e pés trapezoidais em aço preto, numa sala de estar",
+            "width": 1536,
+            "height": 1024
+          }
+        ]
+      },
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/2005",
+            "title": "Default Title",
+            "availableForSale": true,
+            "quantityAvailable": 1,
+            "price": {
+              "amount": null,
+              "currencyCode": "EUR"
+            }
+          }
+        ]
+      },
+      "metafields": [
+        {
+          "namespace": "atelie",
+          "key": "madeira",
+          "value": "[espécie]"
+        },
+        {
+          "namespace": "atelie",
+          "key": "dimensoes",
+          "value": "[C×L×A cm]"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/1006",
+      "handle": "mesa-de-centro-resina-ambar",
+      "title": "Mesa de Centro Resina Âmbar",
+      "productType": "centro",
+      "description": "[Descrição da peça]",
+      "availableForSale": true,
+      "totalInventory": 1,
+      "tags": [
+        "peca-unica"
+      ],
+      "priceRange": {
+        "minVariantPrice": {
+          "amount": null,
+          "currencyCode": "EUR"
+        }
+      },
+      "featuredImage": {
+        "url": "/images/mesa-resina-ambar.png",
+        "altText": "Mesa de centro em madeira maciça clara com nós naturais, faixa central de resina âmbar translúcida e pés em aço preto",
+        "width": 1086,
+        "height": 1448
+      },
+      "images": {
+        "nodes": [
+          {
+            "url": "/images/mesa-resina-ambar.png",
+            "altText": "Mesa de centro em madeira maciça clara com nós naturais, faixa central de resina âmbar translúcida e pés em aço preto",
+            "width": 1086,
+            "height": 1448
+          }
+        ]
+      },
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/2006",
             "title": "Default Title",
             "availableForSale": true,
             "quantityAvailable": 1,

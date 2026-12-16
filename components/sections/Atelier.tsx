@@ -1,11 +1,19 @@
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
+import { isPlaceholder } from "@/lib/site";
+import { whatsappLink } from "@/lib/whatsapp";
 import { ArrowLink } from "../ui/Button";
 import { Em } from "../ui/Em";
 import { Media } from "../ui/Media";
 
 /** Split com a imagem à direita (alterna com "Sob medida"). No mobile a imagem vem primeiro. */
 export function Atelier({ lang }: { lang: Locale }) {
-  const t = getDictionary(lang).atelier;
+  const dict = getDictionary(lang);
+  const t = dict.atelier;
+  // Ano e localidade só aparecem quando preenchidos no dicionário (sem [ ]).
+  const facts = [
+    { label: t.founded, value: t.foundedValue },
+    { label: t.location, value: t.locationValue },
+  ].filter((f) => !isPlaceholder(f.value));
 
   return (
     <section id="atelie" aria-labelledby="atelie-titulo" className="section px-gutter">
@@ -19,7 +27,7 @@ export function Atelier({ lang }: { lang: Locale }) {
 
         <div className="col-span-12 flex flex-col lg:col-span-5 lg:row-start-1">
           <p data-reveal className="text-label uppercase text-ink/70">
-            <span className="tabular-nums">08</span>
+            <span className="tabular-nums">05</span>
             <span aria-hidden="true" className="mx-3">—</span>
             {t.label}
           </p>
@@ -32,19 +40,22 @@ export function Atelier({ lang }: { lang: Locale }) {
             ))}
           </div>
 
-          <dl data-reveal className="mt-12 grid grid-cols-2 border-t border-sand">
-            <div className="border-b border-sand py-5 pr-4">
-              <dt className="text-label uppercase text-ink/70">{t.founded}</dt>
-              <dd className="mt-2 font-serif text-2xl">{t.foundedValue}</dd>
-            </div>
-            <div className="border-b border-l border-sand py-5 pl-4">
-              <dt className="text-label uppercase text-ink/70">{t.location}</dt>
-              <dd className="mt-2 font-serif text-2xl">{t.locationValue}</dd>
-            </div>
-          </dl>
+          {facts.length > 0 && (
+            <dl data-reveal className="mt-12 grid grid-cols-2 border-t border-sand">
+              {facts.map((f, i) => (
+                <div key={f.label} className={i === 0 ? "border-b border-sand py-5 pr-4" : "border-b border-l border-sand py-5 pl-4"}>
+                  <dt className="text-label uppercase text-ink/70">{f.label}</dt>
+                  <dd className="mt-2 font-serif text-2xl">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <div data-reveal className="mt-10">
-            <ArrowLink href={localePath(lang, "/atelie")}>{t.visit}</ArrowLink>
+            <ArrowLink href={whatsappLink(dict.whatsapp.general)} external>
+              {t.visit}
+              <span className="sr-only"> ({dict.a11y.newWindow})</span>
+            </ArrowLink>
           </div>
         </div>
       </div>

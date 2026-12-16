@@ -24,6 +24,12 @@
   em {
     font-style: italic;
   }
+  /* Mobile: a barra fixa do WhatsApp (3rem) não pode esconder o elemento focado nem o alvo de uma âncora */
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-bottom: 4rem;
+    }
+  }
 }
 
 @layer components {

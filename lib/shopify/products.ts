@@ -35,10 +35,14 @@ export function getMetafield(product: Product, key: string, namespace = "atelie"
   return product.metafields.find((m: Metafield) => m.namespace === namespace && m.key === key)?.value;
 }
 
-export const PRICE_PLACEHOLDER = "[€]";
+/** Fotos horizontais (como 1536×1024) usam o cartão largo da secção "Prontas a entregar". */
+export function isWideProduct(product: Product): boolean {
+  const { width, height } = product.featuredImage;
+  return width >= height * 1.3;
+}
 
-export function formatPrice(amount: string | null, currencyCode = "EUR", lang: Locale = "pt"): string {
-  if (amount === null) return PRICE_PLACEHOLDER;
+/** Só chamar com preço definido: sem preço (`amount: null`), o card não mostra a linha do preço. */
+export function formatPrice(amount: string, currencyCode = "EUR", lang: Locale = "pt"): string {
   return new Intl.NumberFormat(INTL_LOCALE[lang], {
     style: "currency",
     currency: currencyCode,

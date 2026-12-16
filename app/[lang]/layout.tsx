@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter_Tight } from "next/font/google";
 import { notFound } from "next/navigation";
-import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
@@ -75,7 +74,6 @@ export default async function RootLayout({ children, params }: Params & { childr
           <Header />
           <main id="conteudo">{children}</main>
           <Footer lang={lang} />
-          <CartDrawer />
           <WhatsAppFloat />
           <SmoothScroll />
           <RevealInit />
