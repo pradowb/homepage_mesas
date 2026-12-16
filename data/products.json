@@ -265,7 +265,7 @@
         }
       },
       "featuredImage": {
-        "url": "/images/mesa-resina-preta.png",
+        "url": "/images/mesa-resina-preta.webp",
         "altText": "Mesa de centro em madeira maciça clara com faixa larga de resina preta brilhante e pés trapezoidais em aço preto, numa sala de estar",
         "width": 1536,
         "height": 1024
@@ -273,7 +273,7 @@
       "images": {
         "nodes": [
           {
-            "url": "/images/mesa-resina-preta.png",
+            "url": "/images/mesa-resina-preta.webp",
             "altText": "Mesa de centro em madeira maciça clara com faixa larga de resina preta brilhante e pés trapezoidais em aço preto, numa sala de estar",
             "width": 1536,
             "height": 1024
@@ -325,7 +325,7 @@
         }
       },
       "featuredImage": {
-        "url": "/images/mesa-resina-ambar.png",
+        "url": "/images/mesa-resina-ambar.webp",
         "altText": "Mesa de centro em madeira maciça clara com nós naturais, faixa central de resina âmbar translúcida e pés em aço preto",
         "width": 1086,
         "height": 1448
@@ -333,7 +333,7 @@
       "images": {
         "nodes": [
           {
-            "url": "/images/mesa-resina-ambar.png",
+            "url": "/images/mesa-resina-ambar.webp",
             "altText": "Mesa de centro em madeira maciça clara com nós naturais, faixa central de resina âmbar translúcida e pés em aço preto",
             "width": 1086,
             "height": 1448

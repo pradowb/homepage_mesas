@@ -17,7 +17,7 @@ const WOOD_IMAGES = [
 const RESIN_IMAGES = [
   "/img/material-resina-branca.jpg",
   "/img/material-resina-azul.jpg",
-  // recorte de /images/mesa-resina-preta.png (só resina e madeira); 206 px, o máximo sem apanhar fundo
+  // recorte de /images/mesa-resina-preta.webp (só resina e madeira); 206 px, o máximo sem apanhar fundo
   "/img/resina-preta-amostra.webp",
   "/img/material-resina-cor-a-medida.jpg",
 ] as const;

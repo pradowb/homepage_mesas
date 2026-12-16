@@ -20,10 +20,10 @@ type StepVideo = { src: string; poster: string; fallback?: string; position: str
 /**
  * Imagens fixas por índice de etapa: 01 (0). A foto é 16:9 e o painel 4:5: para se verem todas as amostras de
  * madeira, a foto aparece inteira (contain), centrada, sobre uma cópia desfocada e escurecida dela própria que
- * preenche o resto do painel. O nome do ficheiro tem espaços e "ú", daí o encodeURI.
+ * preenche o resto do painel.
  */
 const STEP_IMAGES: Partial<Record<number, { src: string }>> = {
-  0: { src: encodeURI("/images/Madeiras nobres em oficina rústica.png") },
+  0: { src: "/images/madeiras-nobres-oficina.webp" },
 };
 
 /** Foto inteira dentro do painel, com fundo desfocado da mesma foto (decorativo, escondido dos leitores de ecrã). */

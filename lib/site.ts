@@ -4,6 +4,7 @@
  */
 export const SITE = {
   name: "Rivora",
+  url: "https://rivora.studio",
   hero: {
     // Imagem final fornecida — usar tal como está (sem recortes, filtros nem overlays). Alt em `site.heroAlt`.
     image: "/images/mesa-resina-branca.webp",

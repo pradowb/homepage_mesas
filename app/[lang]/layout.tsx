@@ -40,10 +40,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${SITE.name} — ${t.meta.title}`,
     description: t.meta.description,
-    openGraph: { locale: OG_LOCALE[lang], type: "website" },
+    metadataBase: new URL(SITE.url),
+    openGraph: {
+      locale: OG_LOCALE[lang],
+      type: "website",
+      siteName: SITE.name,
+      url: localePath(lang, "/"),
+      images: [{ url: SITE.hero.image, width: 1086, height: 1448 }],
+    },
     alternates: {
       canonical: localePath(lang, "/"),
-      languages: Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], localePath(l, "/")])),
+      languages: {
+        ...Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], localePath(l, "/")])),
+        "x-default": "/",
+      },
     },
   };
 }

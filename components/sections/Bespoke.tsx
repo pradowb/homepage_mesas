@@ -19,7 +19,7 @@ export function Bespoke({ lang }: { lang: Locale }) {
             A foto já é 3:4, por isso não há corte: tampo e pés aparecem inteiros. */}
         <StickyIfFits top={96} stickyClassName="lg:sticky lg:top-[6rem]" className="col-span-12 lg:col-span-6 lg:self-start">
           <div data-reveal className="relative aspect-[3/4] w-full overflow-hidden bg-sand">
-            <Media src="/images/sob-medida-mesa-flores.png" alt={t.imageAlt} sizes="(min-width: 1024px) 46vw, 90vw" />
+            <Media src="/images/sob-medida-mesa-flores.webp" alt={t.imageAlt} sizes="(min-width: 1024px) 46vw, 90vw" />
           </div>
         </StickyIfFits>
 
