@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLink } from "@/components/ui/Button";
 import { Em } from "@/components/ui/Em";
-import { getDictionary, HTML_LANG, isLocale, LOCALES, localePath } from "@/lib/i18n";
+import { getDictionary, HTML_LANG, isLocale, LOCALES, localePath, OG_LOCALE } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -19,6 +19,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!isLocale(lang)) return {};
   return {
     title: `${getDictionary(lang).privacy.metaTitle} — ${SITE.name}`,
+    openGraph: {
+      locale: OG_LOCALE[lang],
+      type: "website",
+      siteName: SITE.name,
+      url: localePath(lang, "/privacidade"),
+      images: [{ url: SITE.hero.image, width: 1086, height: 1448 }],
+    },
     alternates: {
       canonical: localePath(lang, "/privacidade"),
       languages: {
