@@ -147,7 +147,7 @@ export const pt = {
     resins: [
       { name: "Branca", note: "Leitosa e translúcida. Deixa ver o que fica suspenso no interior.", alt: "Pinha suspensa em resina epóxi branca translúcida entre pranchas de madeira" },
       { name: "Azul", note: "Cor intensa, com profundidade, que se torna o centro da peça.", alt: "Resina epóxi azul com textura entre duas pranchas de madeira maciça" },
-      { name: "Magenta", note: "Translúcida e vibrante, com textura visível em contraluz.", alt: "Faixa de resina epóxi magenta translúcida numa tábua de madeira clara" },
+      { name: "Preta", note: "Profunda e brilhante. Realça o desenho natural da madeira.", alt: "Faixa de resina epóxi preta brilhante entre madeira maciça clara" },
       { name: "Cor à medida", note: "Desenvolvemos a tonalidade consigo, a partir de amostras físicas.", alt: "Resina epóxi verde-água, exemplo de cor desenvolvida à medida" },
     ],
   },
@@ -161,7 +161,7 @@ export const pt = {
       {
         title: "Seleção da prancha",
         text: "Escolhemos cada prancha à mão, pelo veio, pelos nós e pela forma como a madeira cresceu.",
-        alt: "Pranchas de nogueira empilhadas no armazém do ateliê",
+        alt: "Prancha de madeira maciça com bordo natural sobre cinco amostras de madeira identificadas — nogueira, carvalho, freixo, teca e carvalho europeu —, com pranchas empilhadas na oficina",
       },
       {
         title: "Secagem e estabilização",

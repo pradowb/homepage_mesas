@@ -17,7 +17,28 @@ import { SectionHeader } from "../ui/SectionHeader";
 
 type StepVideo = { src: string; poster: string; fallback?: string; position: string };
 
-/** Vídeos por índice de etapa: 02 (1), 03 (2), 04 (3) e 05 (4). A etapa 01 continua com placeholder. */
+/**
+ * Imagens fixas por índice de etapa: 01 (0). A foto é 16:9 e o painel 4:5: para se verem todas as amostras de
+ * madeira, a foto aparece inteira (contain), centrada, sobre uma cópia desfocada e escurecida dela própria que
+ * preenche o resto do painel. O nome do ficheiro tem espaços e "ú", daí o encodeURI.
+ */
+const STEP_IMAGES: Partial<Record<number, { src: string }>> = {
+  0: { src: encodeURI("/images/Madeiras nobres em oficina rústica.png") },
+};
+
+/** Foto inteira dentro do painel, com fundo desfocado da mesma foto (decorativo, escondido dos leitores de ecrã). */
+function StepImage({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
+  return (
+    <>
+      <div aria-hidden="true" className="absolute inset-0">
+        <Media src={src} alt="" sizes="20vw" className="scale-110 opacity-40 blur-2xl" />
+      </div>
+      <Media src={src} alt={alt} sizes={sizes} className="!object-contain" />
+    </>
+  );
+}
+
+/** Vídeos por índice de etapa: 02 (1), 03 (2), 04 (3) e 05 (4). */
 const STEP_VIDEOS: Partial<Record<number, StepVideo>> = {
   // Etapa 02 — resina branca com pinhas a curar (vídeo que antes estava na etapa 04)
   1: {
@@ -103,6 +124,8 @@ export function Process() {
                       active={active === i}
                       className={video.position}
                     />
+                  ) : STEP_IMAGES[i] ? (
+                    <StepImage src={STEP_IMAGES[i].src} alt={s.alt} sizes="46vw" />
                   ) : (
                     <Media alt={s.alt} sizes="46vw" tone="dark" className="!bg-bone/[0.06]" />
                   )}
@@ -139,7 +162,12 @@ export function Process() {
                 <p className={cn("mt-3 max-w-prose", active === i ? "text-bone/80" : "text-bone/80 lg:text-bone/55")}>
                   {s.text}
                 </p>
-                {/* Mobile/tablet: o vídeo da etapa junto do texto (no desktop está no painel sticky) */}
+                {/* Mobile/tablet: a imagem ou o vídeo da etapa junto do texto (no desktop está no painel sticky) */}
+                {STEP_IMAGES[i] && (
+                  <div className="relative mt-6 aspect-[4/5] w-full overflow-hidden sm:max-w-[28rem] lg:hidden">
+                    <StepImage src={STEP_IMAGES[i].src} alt={s.alt} sizes="(min-width: 640px) 28rem, 80vw" />
+                  </div>
+                )}
                 {STEP_VIDEOS[i] && (
                   <div className="relative mt-6 aspect-[4/5] w-full overflow-hidden sm:max-w-[28rem] lg:hidden">
                     <AmbientVideo

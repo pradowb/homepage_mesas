@@ -140,7 +140,7 @@ export const en: Dictionary = {
     resins: [
       { name: "White", note: "Milky and translucent. Reveals whatever is suspended within.", alt: "Pine cone suspended in translucent white epoxy resin between wooden slabs" },
       { name: "Blue", note: "Intense, deep colour that becomes the heart of the piece.", alt: "Textured blue epoxy resin between two solid wood slabs" },
-      { name: "Magenta", note: "Translucent and vibrant, with texture visible against the light.", alt: "Strip of translucent magenta epoxy resin in a pale wooden board" },
+      { name: "Black", note: "Deep and glossy. Brings out the natural lines of the wood.", alt: "Band of glossy black epoxy resin between light solid wood" },
       { name: "Custom colour", note: "We develop the shade with you, working from physical samples.", alt: "Aqua-green epoxy resin, an example of a colour developed to order" },
     ],
   },
@@ -154,7 +154,7 @@ export const en: Dictionary = {
       {
         title: "Selecting the slab",
         text: "We choose each slab by hand, for its grain, its knots and the way the tree grew.",
-        alt: "Walnut slabs stacked in the workshop store",
+        alt: "Solid wood slab with a live edge over five labelled wood samples (walnut, oak, ash, teak and European oak), with stacked boards in the workshop",
       },
       {
         title: "Drying and stabilising",
